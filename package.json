@@ -1,12 +1,24 @@
 {
   "name": "dragydatalab",
-  "version": "0.1.0",
-  "description": "Parse Dragy-like telemetry files, simulate races, and preview results locally.",
+  "version": "1.0.0",
+  "description": "A browser-game MVP for replaying and comparing real-world Dragy-style racing telemetry.",
+  "private": true,
   "type": "module",
-  "main": "src/index.js",
   "scripts": {
-    "start": "node src/index.js samples/sample-run-a.json samples/sample-run-b.csv",
-    "serve": "node src/server.js",
-    "test:sample": "node src/index.js samples/sample-run-a.json samples/sample-run-b.csv"
+    "dev": "vite",
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test:sample": "tsx scripts/sample.ts"
+  },
+  "dependencies": {
+    "phaser": "^3.90.0"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.33",
+    "tsx": "^3.14.0",
+    "typescript": "^5.4.5",
+    "vite": "^4.5.5"
   }
 }

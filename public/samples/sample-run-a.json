@@ -1,0 +1,225 @@
+{
+  "vehicle": "Atlas RS",
+  "samples": [
+    {
+      "timeMs": 0,
+      "speedMph": 0
+    },
+    {
+      "timeMs": 250,
+      "speedMph": 9.05
+    },
+    {
+      "timeMs": 500,
+      "speedMph": 17.62
+    },
+    {
+      "timeMs": 750,
+      "speedMph": 25.71
+    },
+    {
+      "timeMs": 1000,
+      "speedMph": 33.36
+    },
+    {
+      "timeMs": 1250,
+      "speedMph": 40.57
+    },
+    {
+      "timeMs": 1500,
+      "speedMph": 47.37
+    },
+    {
+      "timeMs": 1750,
+      "speedMph": 53.76
+    },
+    {
+      "timeMs": 2000,
+      "speedMph": 59.78
+    },
+    {
+      "timeMs": 2250,
+      "speedMph": 65.43
+    },
+    {
+      "timeMs": 2500,
+      "speedMph": 70.73
+    },
+    {
+      "timeMs": 2750,
+      "speedMph": 75.71
+    },
+    {
+      "timeMs": 3000,
+      "speedMph": 80.36
+    },
+    {
+      "timeMs": 3250,
+      "speedMph": 84.73
+    },
+    {
+      "timeMs": 3500,
+      "speedMph": 88.82
+    },
+    {
+      "timeMs": 3750,
+      "speedMph": 92.64
+    },
+    {
+      "timeMs": 4000,
+      "speedMph": 96.23
+    },
+    {
+      "timeMs": 4250,
+      "speedMph": 99.6
+    },
+    {
+      "timeMs": 4500,
+      "speedMph": 102.76
+    },
+    {
+      "timeMs": 4750,
+      "speedMph": 105.74
+    },
+    {
+      "timeMs": 5000,
+      "speedMph": 108.55
+    },
+    {
+      "timeMs": 5250,
+      "speedMph": 111.21
+    },
+    {
+      "timeMs": 5500,
+      "speedMph": 113.74
+    },
+    {
+      "timeMs": 5750,
+      "speedMph": 116.14
+    },
+    {
+      "timeMs": 6000,
+      "speedMph": 118.43
+    },
+    {
+      "timeMs": 6250,
+      "speedMph": 120.63
+    },
+    {
+      "timeMs": 6500,
+      "speedMph": 122.74
+    },
+    {
+      "timeMs": 6750,
+      "speedMph": 124.77
+    },
+    {
+      "timeMs": 7000,
+      "speedMph": 126.73
+    },
+    {
+      "timeMs": 7250,
+      "speedMph": 128.62
+    },
+    {
+      "timeMs": 7500,
+      "speedMph": 130.46
+    },
+    {
+      "timeMs": 7750,
+      "speedMph": 132.23
+    },
+    {
+      "timeMs": 8000,
+      "speedMph": 133.94
+    },
+    {
+      "timeMs": 8250,
+      "speedMph": 135.6
+    },
+    {
+      "timeMs": 8500,
+      "speedMph": 137.19
+    },
+    {
+      "timeMs": 8750,
+      "speedMph": 138.72
+    },
+    {
+      "timeMs": 9000,
+      "speedMph": 140.19
+    },
+    {
+      "timeMs": 9250,
+      "speedMph": 141.59
+    },
+    {
+      "timeMs": 9500,
+      "speedMph": 142.91
+    },
+    {
+      "timeMs": 9750,
+      "speedMph": 144.16
+    },
+    {
+      "timeMs": 10000,
+      "speedMph": 145.33
+    },
+    {
+      "timeMs": 10250,
+      "speedMph": 146.42
+    },
+    {
+      "timeMs": 10500,
+      "speedMph": 147.42
+    },
+    {
+      "timeMs": 10750,
+      "speedMph": 148.34
+    },
+    {
+      "timeMs": 11000,
+      "speedMph": 149.18
+    },
+    {
+      "timeMs": 11250,
+      "speedMph": 149.92
+    },
+    {
+      "timeMs": 11500,
+      "speedMph": 150.59
+    },
+    {
+      "timeMs": 11750,
+      "speedMph": 151.18
+    },
+    {
+      "timeMs": 12000,
+      "speedMph": 151.69
+    },
+    {
+      "timeMs": 12250,
+      "speedMph": 152.13
+    },
+    {
+      "timeMs": 12500,
+      "speedMph": 152.51
+    },
+    {
+      "timeMs": 12750,
+      "speedMph": 152.83
+    },
+    {
+      "timeMs": 13000,
+      "speedMph": 153.1
+    },
+    {
+      "timeMs": 13250,
+      "speedMph": 153.33
+    },
+    {
+      "timeMs": 13500,
+      "speedMph": 153.52
+    }
+  ]
+}

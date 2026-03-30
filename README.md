@@ -1,279 +1,260 @@
 # DragyDataLab
 
-DragyDataLab is an early local MVP for comparing two Dragy-like telemetry runs and simulating a race between them.
+DragyDataLab is a browser-game MVP for staging two Dragy-style telemetry runs against each other and replaying the result as a visual drag race.
 
-The project currently includes:
-- a Node-based parser for JSON and CSV telemetry files
-- conversion from speed-over-time into distance-over-time
-- a simple race simulation engine with roll or dig starts
-- jump/reaction offset support for the second car
-- a browser-based local demo with file upload, live summary, and a simple 2D animation
+The app is built around the product direction from the `Dragy Racing Application` Notion page:
 
-## Important note about Dragy exports
+- Upload -> Configure -> Race -> Analyze
+- 2D top-down race view for the MVP
+- Real telemetry driving the replay
+- Finish winner, gap, and timing analysis in the browser
 
-As of March 2026, Dragy's official help center says you **cannot export to CSV directly** from the Dragy app. Meanwhile, independent tooling from 10–20 Labs shows that `.dragy`, `.json`, and zipped compatible files can be parsed into speed, time, map, and acceleration data. That means this MVP is built around **JSON/CSV-style telemetry inputs** and other transformed/exported run data rather than a guaranteed official CSV export path. In practice, that is enough to prove the core product loop: parse -> normalize -> simulate -> visualize. 
+## What ships in this version
+
+This repo now includes a full runnable web application with:
+
+- a Phaser-powered 2D race theater
+- a shared parser for Dragy-style JSON and CSV telemetry files
+- distance-over-time conversion using trapezoidal integration
+- start alignment for dig, 40 roll, and 60 roll races
+- segment replay for full pull, quarter-mile, and 60-130 mph
+- jump / reaction delay support for Run B
+- live speed and gap charts
+- a local browser "garage" that remembers recent uploads with `localStorage`
+- built-in sample runs so the app is testable immediately after install
+- a sample validation script for the parser + simulation engine
+
+## Stack
+
+- Vite
+- TypeScript
+- Phaser 3
+- DOM UI + canvas-based chart rendering
+
+## Quick start
+
+### Prerequisites
+
+- Node.js 16+
+- npm 8+
+
+Node 18+ is recommended if you want the newest runtime, but the current repo setup is validated on Node 16 as well.
+
+### Install dependencies
+
+```bash
+npm install
+```
+
+### Run the app locally
+
+```bash
+npm run dev
+```
+
+Open the local URL printed by Vite, usually:
+
+```text
+http://localhost:5173
+```
+
+The app auto-loads a demo matchup on boot so you can immediately test the replay flow.
+
+## Production build
+
+```bash
+npm run build
+```
+
+To preview the production build locally:
+
+```bash
+npm run preview
+```
+
+## Validation scripts
+
+### Type check
+
+```bash
+npm run typecheck
+```
+
+### Sample simulation check
+
+```bash
+npm run test:sample
+```
+
+This runs the shared parser + race engine against the included sample files and prints a compact result summary in the terminal.
+
+## How to use the app
+
+### 1. Stage the matchup
+
+You can load runs in two ways:
+
+- click `Load Demo Matchup`
+- upload your own files for Run A and Run B
+- reuse recent uploads from the `Garage runs` dropdown
+
+### 2. Configure the race
+
+Available setup controls:
+
+- `Start type`
+  - `Dig start`
+  - `40 roll`
+  - `60 roll`
+- `Segment`
+  - `Full pull`
+  - `Quarter-mile`
+  - `60-130 mph`
+- `Surface`
+  - `Street`
+  - `Prep`
+- `Run B jump`
+  - reaction / hit delay applied to Run B
+- `Playback speed`
+
+### 3. Run and replay
+
+Click `Run Race` to generate the matchup.
+
+The stage includes:
+
+- live winner / gap / delta HUD
+- a top-down two-lane race replay
+- lane speed readouts
+- a scrubber for manual replay control
+- pause / play toggle
+
+### 4. Analyze the result
+
+The right-side analysis panel shows:
+
+- winner
+- finish gap in car lengths
+- time delta
+- peak gap in feet
+- run coverage distance for each lane
+- speed overlay chart
+- gap trace chart
+- replay notes describing how the race was aligned
+
+## Supported input formats
+
+### JSON
+
+The parser supports JSON payloads that contain telemetry rows in arrays like:
+
+- `points`
+- `data`
+- `telemetry`
+- `records`
+- `samples`
+- `entries`
+- `run`
+- `series`
+
+Accepted row shapes include objects with fields such as:
+
+- `time`, `timestamp`, `elapsed`, `timeMs`
+- `speed`, `mph`, `speedMph`, `velocity`
+
+### CSV
+
+The parser supports CSV files with a time column and a speed column, including headers such as:
+
+- `time,mph`
+- `elapsed,speed`
+- `timestamp,speed_mph`
+- `elapsed,mph`
+
+The parser also detects millisecond-based time fields and basic `kph` / `kmh` speed fields.
+
+## Race logic notes
+
+### Distance conversion
+
+Speed data is converted to distance with trapezoidal integration after normalizing samples into a `time + speed` series.
+
+### Start alignment
+
+- `Dig start` replays from the beginning of the run
+- `40 roll` rebases each run at its first 40 mph crossing
+- `60 roll` rebases each run at its first 60 mph crossing
+
+### Segment trimming
+
+- `Full pull` keeps the full aligned run
+- `Quarter-mile` clips the replay at `1320 ft`
+- `60-130 mph` trims the replay to that speed window
+
+### Jump simulation
+
+`Run B jump` delays Run B in the replay and finish result to simulate reaction difference.
+
+### Surface setting
+
+The current MVP keeps the surface as a presentation-layer choice only. It changes the visual tone of the track but does not alter telemetry math.
+
+## Sample files
+
+The repo includes sample telemetry files here:
+
+- `public/samples/sample-run-a.json`
+- `public/samples/sample-run-b.csv`
+
+These are loaded automatically when the app boots.
 
 ## Project structure
 
 ```text
 DragyDataLab/
   README.md
+  index.html
   package.json
-  .gitignore
+  package-lock.json
+  tsconfig.json
+  vite.config.ts
   public/
-    index.html
-    styles.css
-    app.js
-  samples/
-    sample-run-a.json
-    sample-run-b.csv
+    samples/
+      sample-run-a.json
+      sample-run-b.csv
+  scripts/
+    sample.ts
   src/
-    index.js
-    server.js
-    parsers/
-      dragyParser.js
-    sim/
-      distance.js
-      race.js
+    main.ts
+    style.css
+    game/
+      createRaceGame.ts
+      DragRaceScene.ts
+    lib/
+      charts.ts
+      distance.ts
+      format.ts
+      parser.ts
+      replayController.ts
+      race.ts
+      storage.ts
+      types.ts
 ```
 
-## What is already working
-
-### 1. Dragy-like file parsing
-Supported input patterns right now:
-- JSON arrays of points
-- JSON objects with arrays like `points`, `data`, `telemetry`, `records`, or `samples`
-- CSV files with headers such as:
-  - `time,speed`
-  - `timestamp,mph`
-  - `elapsed,speed_mph`
-
-The parser normalizes rows into this shape:
-
-```js
-{ time: 1.5, speed: 45 }
-```
-
-### 2. Distance calculation
-The app converts mph into feet per second and integrates between samples using the trapezoidal rule.
-
-That means every point becomes:
-
-```js
-{ time, speed, distanceFt }
-```
-
-### 3. Race simulation
-The race engine currently supports:
-- dig start
-- roll start
-- roll-speed threshold
-- jump/reaction offset for Run B
-- frame-by-frame interpolation
-- gap in feet and car lengths
-- winner detection
-
-### 4. Local browser demo
-The local web UI supports:
-- upload Run A and Run B
-- choose dig or roll
-- choose roll speed
-- add jump time for Run B
-- run simulation
-- view summary stats
-- watch a simple 2D animation on canvas
-
-## How to run locally
-
-### Prerequisites
-You only need:
-- Node.js 18+ recommended
-
-No external packages are required for this MVP.
-
-### Install
-From the repo root:
-
-```bash
-npm install
-```
-
-This project has no external dependencies, so this mainly creates a lockfile if you want one later.
-
-## Option 1: run the CLI preview
-
-This is the quickest way to prove the engine works.
-
-```bash
-npm run test:sample
-```
-
-or:
-
-```bash
-npm start
-```
-
-This will:
-- parse `samples/sample-run-a.json`
-- parse `samples/sample-run-b.csv`
-- simulate a race
-- print summaries and early frames in the terminal
-
-### CLI example usage with your own files
-
-```bash
-node src/index.js ./path/to/run-a.json ./path/to/run-b.csv
-```
-
-## Option 2: run the local browser demo
-
-Start the local server:
-
-```bash
-npm run serve
-```
-
-Then open:
-
-```text
-http://localhost:3000
-```
-
-### Browser demo workflow
-1. Upload file for Run A
-2. Upload file for Run B
-3. Pick `Dig` or `Roll`
-4. If using Roll, set the roll speed threshold in mph
-5. Optionally add a jump for Run B
-6. Click **Run Simulation**
-
-You should then see:
-- winner
-- final gap in car lengths
-- frame count
-- total duration
-- JSON summary output
-- simple 2D track animation
-
-## Sample files included
-
-Use these immediately for testing:
-- `samples/sample-run-a.json`
-- `samples/sample-run-b.csv`
-
-They are intentionally simple so you can confirm the pipeline before trying real run files.
-
-## What to test first
-
-### Test 1: parser sanity
-Run:
-
-```bash
-npm start
-```
-
-Confirm that:
-- both files parse
-- sample counts appear
-- max speed appears
-- a race summary prints
-
-### Test 2: browser simulation
-Run:
-
-```bash
-npm run serve
-```
-
-Then open the page and upload the sample files.
-
-Confirm that:
-- the simulation completes
-- the animation plays
-- winner and gap update
-
-### Test 3: roll race normalization
-In the browser:
-- set Start Mode to `Roll`
-- set Roll Speed to `40`
-- run simulation again
-
-Confirm that the cars now begin comparison from the chosen roll threshold rather than from 0 mph.
-
-### Test 4: jump simulation
-In the browser:
-- set Jump for Run B to `0.25`
-- run simulation again
-
-Confirm that Run B gets delayed and the final gap changes.
-
-## Current assumptions and limitations
-
-This is an MVP scaffold, so a few things are intentionally simplified:
-- it does not yet parse proprietary `.dragy` binary details directly
-- it assumes speed is in mph
-- it uses a simple average car length of 15 ft for gap display
-- the 2D visualization is a lightweight concept preview, not a production UI
-- the browser app duplicates some logic from the Node modules for simplicity
-
-## Recommended next improvements
-
-### Parser improvements
-- add more robust `.dragy` compatibility once sample files are available
-- detect units automatically
-- support zipped exports
-- validate non-monotonic timestamps and duplicate rows
-
-### Simulation improvements
-- add segment-based comparisons like 60–130 or quarter mile only
-- add traction or surface modifiers later
-- support custom finish conditions based on distance or speed range
-
-### UI improvements
-- better charting
-- side-view and chase-view modes
-- persistent saved sessions
-- shareable replay URLs
-
-## Mapping to the Notion task list
-
-The current codebase covers the original MVP tasks like this:
-
-1. **Build Dragy file parser** -> done
-2. **Extract time vs speed data** -> done
-3. **Convert speed to distance** -> done
-4. **Build race simulation engine** -> done
-5. **Normalize start conditions** -> done
-6. **Create basic 2D visualization** -> done
-7. **Display gap calculation** -> done
-8. **Build upload UI** -> done
-
-## Suggested next task after this repo scaffold
-
-The smartest next task is:
-
-**real-world file validation**
-
-That means taking one or two actual exported runs from your device and making sure the parser matches the true field names and structure. Once that is confirmed, the rest of the product becomes much more reliable.
-
-## Troubleshooting
-
-### The page won't load
-Make sure the server is running:
-
-```bash
-npm run serve
-```
-
-### My file won't parse
-Check that your file contains usable time and speed fields. Current accepted field names include:
-- time / timestamp / t / elapsed / elapsed_time / seconds
-- speed / mph / velocity / v / speed_mph
-
-### The animation looks too basic
-That is expected for this MVP. It is there to prove the product loop, not to be the final design.
-
-## License
-
-MIT
+## Important implementation notes
+
+- The garage is browser-local and uses `localStorage`; it is not synced to a backend.
+- The sample build currently emits a large JavaScript vendor chunk because Phaser is bundled into the client build.
+- This repo does not include backend persistence, sharing links, or 3D replay yet.
+- The replay is driven entirely from uploaded or bundled telemetry data; it is not a fake animation.
+
+## Suggested next steps
+
+Good follow-on improvements from here:
+
+- shareable race URLs backed by encoded config + persisted run IDs
+- server-side saved sessions
+- richer telemetry overlays and delta tables
+- side-profile and 3D replay modes
+- direct support for more Dragy export shapes if new files surface
+- code-splitting the Phaser runtime to shrink the production chunk

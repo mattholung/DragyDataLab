@@ -1,0 +1,12 @@
+{
+  "name": "dragydatalab",
+  "version": "0.1.0",
+  "description": "Parse Dragy-like telemetry files, simulate races, and preview results locally.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js samples/sample-run-a.json samples/sample-run-b.csv",
+    "serve": "node src/server.js",
+    "test:sample": "node src/index.js samples/sample-run-a.json samples/sample-run-b.csv"
+  }
+}
